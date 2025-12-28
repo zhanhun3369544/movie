@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>从你的全世界路过 - 电影介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e50914;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e50914;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://img1.doubanio.com/view/photo/l/public/p2387706729.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #e50914;
+            margin: 1rem auto;
+        }
+
+        .poster-section {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .poster-container {
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .poster-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-section {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: visible;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .info-section {
+            background-color: #fff;
+        }
+
+        .info-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-item h3 {
+            color: #e50914;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .info-item p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .plot-section {
+            background-color: #f5f5f5;
+        }
+
+        .plot-content {
+            background-color: #fff;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .plot-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #333;
+            text-indent: 2em;
+        }
+
+        .cast-section {
+            background-color: #fff;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cast-card {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .cast-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .cast-card h4 {
+            color: #e50914;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .cast-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: #0a0a0a;
+            color: #888;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .info-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">从你的全世界路过</div>
+            <ul class="nav-links">
+                <li><a href="#poster">海报</a></li>
+                <li><a href="#info">基本信息</a></li>
+                <li><a href="#plot">剧情简介</a></li>
+                <li><a href="#cast">演职人员</a></li>
+                <li><a href="#video">精彩片段</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>从你的全世界路过</h1>
+            <p>I Belonged to You</p>
+            <p class="tagline">"我希望有个如你一般的人，如山间清爽的风，如古城温暖的光。"</p>
+        </div>
+    </section>
+
+    <section id="poster" class="section poster-section">
+        <h2>电影海报</h2>
+        <div class="poster-container">
+            <img src="R-C.jpg" alt="从你的全世界路过海报">
+        </div>
+    </section>
+
+    <section id="video" class="section video-section">
+        <h2>精彩片段</h2>
+        <div class="video-container">
+            <video controls autoplay loop preload="metadata">
+                <source src="high.mp4" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+        </div>
+    </section>
+
+    <section id="info" class="section info-section">
+        <h2>基本信息</h2>
+        <div class="info-content">
+            <div class="info-item">
+                <h3>导演</h3>
+                <p>张一白</p>
+            </div>
+            <div class="info-item">
+                <h3>主演</h3>
+                <p>邓超、白百何、杨洋、张天爱</p>
+            </div>
+            <div class="info-item">
+                <h3>类型</h3>
+                <p>爱情 / 剧情</p>
+            </div>
+            <div class="info-item">
+                <h3>上映时间</h3>
+                <p>2016年9月29日</p>
+            </div>
+            <div class="info-item">
+                <h3>片长</h3>
+                <p>113分钟</p>
+            </div>
+            <div class="info-item">
+                <h3>评分</h3>
+                <p>豆瓣 5.5</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="plot" class="section plot-section">
+        <h2>剧情简介</h2>
+        <div class="plot-content">
+            <p>陈末（邓超 饰）被称为全城最贱，每天和王牌DJ小容（杜鹃 饰）针锋相对，但谁也不知道他每天最喜欢的却是一路跟在小容的身后，送她去电台，直到有一天，小容离开了他。陈末的朋友猪头（岳云鹏 饰）对燕子（柳岩 饰）一往情深，但燕子却始终没有接受他的感情。茅十八（杨洋 饰）和荔枝（张天爱 饰）是一对恋人，茅十八是一个理工男，荔枝是一个活泼可爱的女孩。幺鸡（白百何 饰）是陈末的同事，她一直默默喜欢着陈末。在这个城市里，每个人都在寻找自己的爱情，每个人都在经历着从你的全世界路过的故事。</p>
+            <p>电影改编自张嘉佳的同名小说，讲述了三个发生在重庆的爱情故事，展现了现代都市中年轻人的爱情观和人生观。故事中的每个人都经历了爱情的甜蜜与苦涩，最终都从彼此的世界里路过，留下了深刻的回忆。</p>
+        </div>
+    </section>
+
+    <section id="cast" class="section cast-section">
+        <h2>演职人员</h2>
+        <div class="cast-grid">
+            <div class="cast-card">
+                <h4>邓超</h4>
+                <p>饰演 陈末</p>
+            </div>
+            <div class="cast-card">
+                <h4>白百何</h4>
+                <p>饰演 幺鸡</p>
+            </div>
+            <div class="cast-card">
+                <h4>杨洋</h4>
+                <p>饰演 茅十八</p>
+            </div>
+            <div class="cast-card">
+                <h4>张天爱</h4>
+                <p>饰演 荔枝</p>
+            </div>
+            <div class="cast-card">
+                <h4>岳云鹏</h4>
+                <p>饰演 猪头</p>
+            </div>
+            <div class="cast-card">
+                <h4>柳岩</h4>
+                <p>饰演 燕子</p>
+            </div>
+            <div class="cast-card">
+                <h4>杜鹃</h4>
+                <p>饰演 小容</p>
+            </div>
+            <div class="cast-card">
+                <h4>张一白</h4>
+                <p>导演</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 从你的全世界路过 - 电影介绍</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const anchors = document.querySelectorAll('a[href^="#"]');
+            anchors.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
